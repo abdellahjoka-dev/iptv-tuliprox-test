@@ -16,3 +16,13 @@ web_ui:
     secret: "${env:TULIPROX_JWT_SECRET}"
     token_ttl_mins: 1440
     userfile: user.txt
+
+reverse_proxy:
+  stream:
+    retry: true
+    buffer:
+      enabled: true
+      size: 256
+      max_bytes_mb: 2
+    hls_session_ttl_secs: 15
+    provider_affinity_ttl_secs: 120
