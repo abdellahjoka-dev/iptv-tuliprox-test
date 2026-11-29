@@ -24,4 +24,3 @@ reverse_proxy:
       enabled: true
       size: 256
     hls_session_ttl_secs: 15
-    provider_affinity_ttl_secs: 120
