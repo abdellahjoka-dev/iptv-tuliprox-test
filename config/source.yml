@@ -17,3 +17,6 @@ sources:
         output:
           - type: xtream
           - type: m3u
+        options:
+          share_live_streams:
+            mpeg_ts: true
