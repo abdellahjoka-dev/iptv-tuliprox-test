@@ -18,6 +18,7 @@ web_ui:
     userfile: user.txt
 
 reverse_proxy:
+  rewrite_secret: "${env:TULIPROX_REWRITE_SECRET}"
   stream:
     retry: true
     buffer:
