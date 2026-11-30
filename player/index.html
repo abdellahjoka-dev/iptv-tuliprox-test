@@ -2,60 +2,64 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tuliprox Live Test</title>
+<title>Tuliprox Live Lab</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--panel:#151d32;--line:#293653;--accent:#24d6a1;--muted:#aab6ca}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#17364a 0,transparent 36%),var(--bg);color:#f4f7fb;font:16px system-ui,Arial,sans-serif}
-main{max-width:980px;margin:auto;padding:22px 15px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.logo{font-weight:800;font-size:21px}.tag{color:var(--accent);font-size:12px;border:1px solid #236b5a;padding:6px 10px;border-radius:20px}
-h1{font-size:25px;margin:12px 0 6px}p{color:var(--muted);line-height:1.7;margin:5px 0 15px}.panel{background:rgba(21,29,50,.94);border:1px solid var(--line);border-radius:18px;padding:17px;margin:14px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:block;color:#cbd5e4;font-size:13px;margin:8px 0 6px}input{width:100%;background:#0d1528;color:white;border:1px solid #344360;border-radius:10px;padding:12px;font-size:15px;direction:ltr}
-button,.filebtn{border:0;border-radius:11px;padding:12px 16px;background:var(--accent);color:#061b17;font-weight:800;font-size:14px;cursor:pointer;display:inline-block;margin-top:12px}
-button.secondary{background:#293753;color:#e8eef8}button:disabled{opacity:.5}.note{font-size:12px;color:#93a3bb}.actions{display:flex;gap:9px;flex-wrap:wrap}
-video{width:100%;aspect-ratio:16/9;background:#03060c;border-radius:13px;margin-top:10px}
-#channels{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:9px;margin-top:12px}
-.channel{background:#0e172b;border:1px solid #2a3957;color:#f4f7fb;border-radius:12px;padding:12px;text-align:right;cursor:pointer;min-height:60px}
-.channel.active{border-color:var(--accent);background:#12352f}.channel small{display:block;color:#93a3bb;margin-top:4px}
-#status{padding:10px;border-radius:10px;background:#0d1528;color:#b9c9df;margin-top:12px;font-size:13px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}h1{font-size:22px}.top{align-items:flex-start}}
+:root{color-scheme:dark;--bg:#090d16;--panel:#121a29;--line:#28364c;--gold:#e7bd55;--muted:#aab6c8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#263044 0,transparent 35%),var(--bg);color:#f5f6f8;font:15px system-ui,Arial}
+main{max-width:1100px;margin:auto;padding:20px 14px 45px}.head{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:900;letter-spacing:1px;color:var(--gold)}.tag{font-size:12px;color:var(--gold);border:1px solid #6c5729;padding:6px 10px;border-radius:20px}
+h1{font-size:24px;margin:18px 0 5px}p,.muted{color:var(--muted);line-height:1.6}.panel{background:#121a29ed;border:1px solid var(--line);border-radius:16px;padding:15px;margin:13px 0}
+.grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px}label{display:block;color:#cbd4e2;font-size:12px;margin:7px 0}input,select{width:100%;background:#090f1a;color:white;border:1px solid #35445c;border-radius:9px;padding:11px;font-size:14px}
+button{border:1px solid #69562b;border-radius:10px;padding:11px 15px;background:#dcb34b;color:#17130a;font-weight:800;cursor:pointer}button.secondary{background:#263247;border-color:#35445c;color:#edf2fa}button:disabled{opacity:.55}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}video{width:100%;aspect-ratio:16/9;background:#020409;border-radius:12px}
+.filters{display:grid;grid-template-columns:1fr 220px;gap:10px}#channels{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px;margin-top:12px;max-height:52vh;overflow:auto}
+.channel{background:#0b1220;border:1px solid #2b3a51;color:#f4f6fa;border-radius:10px;padding:10px;text-align:right;min-height:58px}.channel.active{border-color:var(--gold);background:#292313}.channel small{display:block;color:#aab6c8;margin-top:4px;font-weight:400}
+#status{padding:10px;border-radius:9px;background:#0a111d;color:#d6e0ef;margin-top:10px;white-space:pre-wrap;font-size:13px}.warn{color:#f2c76a}
+@media(max-width:650px){.grid,.filters{grid-template-columns:1fr}h1{font-size:21px}}
 </style></head>
 <body><main>
-<div class="top"><div class="logo">◉ TULIPROX PLAYER</div><span class="tag">اختبار خاص للبث</span></div>
-<h1>مشغّل القنوات التجريبي</h1>
-<p>هذه صفحة مستقلة لا تغيّر موقعك الأساسي. أنشئ رابط قائمة القنوات من Tuliprox، نزّل ملف M3U ثم ارفعه هنا لتظهر القنوات وتختبر تشغيلها.</p>
+<div class="head"><div class="brand">◉ TULIPROX LIVE LAB</div><span class="tag">صفحة اختبار مستقلة</span></div>
+<h1>اختبار القنوات مباشرة من Tuliprox</h1>
+<p>هذه الصفحة منفصلة عن JOKSTREAM. تدخل بيانات إخراج Tuliprox فقط، ثم تجلب القائمة تلقائياً دون تنزيل ملف M3U يدوياً. لا يتم حفظ بيانات الدخول.</p>
 <section class="panel">
-<h3>1 ـ الاتصال بوسيط Tuliprox</h3>
+<h3>1 ـ الاتصال بـ Tuliprox</h3>
 <div class="grid">
 <div><label>رابط Tuliprox</label><input id="host" value="https://iptv-tuliprox-test-84lb-84lb.onrender.com" autocomplete="off"></div>
-<div><label>اسم مستخدم الإخراج</label><input id="user" placeholder="OUTPUT_USERNAME" autocomplete="off"></div>
-<div><label>كلمة مرور الإخراج</label><input id="pass" type="password" placeholder="OUTPUT_PASSWORD" autocomplete="off"></div>
+<div><label>اسم مستخدم الإخراج</label><input id="user" autocomplete="off" placeholder="OUTPUT_USERNAME"></div>
+<div><label>كلمة مرور الإخراج</label><input id="pass" type="password" autocomplete="off" placeholder="OUTPUT_PASSWORD"></div>
 </div>
-<div class="actions"><button id="openList">فتح / تنزيل قائمة القنوات</button></div>
-<p class="note">أدخل بيانات إخراج Tuliprox التي أنشأتها الخدمة، وليس بيانات اشتراك المزود الأصلي. لا تحفظ الصفحة هذه البيانات.</p>
+<div class="actions"><button id="connect">اتصال وجلب القنوات</button><button class="secondary" id="download">فتح رابط القائمة للتنزيل</button></div>
+<div id="status">بانتظار الاتصال.</div>
 </section>
 <section class="panel">
-<h3>2 ـ تحميل قائمة M3U</h3>
-<label for="file">اختر ملف M3U الذي نزّلته من الخطوة السابقة</label>
-<input id="file" type="file" accept=".m3u,.m3u8,.txt,audio/x-mpegurl,application/vnd.apple.mpegurl">
-<div id="status">بانتظار ملف قائمة القنوات.</div>
+<h3>2 ـ مشغل البث</h3>
+<video id="video" controls playsinline preload="none"></video>
+<div id="now" class="muted">لم يتم اختيار قناة.</div>
 </section>
 <section class="panel">
-<h3>3 ـ المشغّل</h3>
-<video id="video" controls playsinline></video>
-<div id="now" class="note">لم يتم اختيار قناة بعد.</div>
-<div id="channels"></div>
+<h3>3 ـ القنوات</h3>
+<div class="filters"><input id="search" placeholder="ابحث عن قناة..."><select id="group"><option value="">كل التصنيفات</option></select></div>
+<div id="count" class="muted"></div><div id="channels"></div>
 </section>
-<p class="note">ملاحظة: تشغيل البث داخل المتصفح يعتمد على صيغة القناة ودعمها. إن لم تعمل قناة واحدة، جرّب قناة أخرى أو تطبيق IPTV يدعم رابط Xtream.</p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
 <script src="https://cdn.jsdelivr.net/npm/mpegts.js@1.7.3/dist/mpegts.min.js"></script>
 <script>
-const $=id=>document.getElementById(id);let entries=[],hls=null,flv=null;
-function setStatus(s){$('status').textContent=s}
-$('openList').onclick=()=>{const base=$('host').value.trim().replace(/\/$/,'');const u=$('user').value.trim(),p=$('pass').value;if(!base||!u||!p){setStatus('أدخل رابط Tuliprox واسم المستخدم وكلمة المرور أولاً.');return}const url=base+'/get.php?username='+encodeURIComponent(u)+'&password='+encodeURIComponent(p)+'&type=m3u_plus&output=ts';window.open(url,'_blank','noopener');setStatus('فتحت رابط القائمة. نزّل ملف M3U ثم اختره في الخطوة الثانية.')};
-function parseM3U(text){const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/);const list=[];let meta='';for(const line0 of lines){const line=line0.trim();if(!line)continue;if(line.startsWith('#EXTINF'))meta=line;else if(!line.startsWith('#')&&/^https?:\/\//i.test(line)){const m=meta.match(/,(.*)$/);const name=m?m[1].trim():'قناة بدون اسم';const group=(meta.match(/group-title="([^"]*)"/i)||[])[1]||'غير مصنف';list.push({name,group,url:line});meta=''}}return list}
-$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{entries=parseM3U(await f.text());$('channels').innerHTML='';entries.forEach((c,i)=>{const b=document.createElement('button');b.className='channel';b.innerHTML='<strong></strong><small></small>';b.querySelector('strong').textContent=c.name;b.querySelector('small').textContent=c.group;b.onclick=()=>play(c,b);$('channels').appendChild(b)});setStatus('تم تحميل '+entries.length+' قناة من القائمة. اضغط على قناة للتشغيل.')}catch(err){setStatus('تعذّر قراءة الملف: '+err.message)}};
-function play(c,btn){document.querySelectorAll('.channel').forEach(x=>x.classList.remove('active'));btn.classList.add('active');if(hls){hls.destroy();hls=null}if(flv){flv.destroy();flv=null}const v=$('video');v.pause();v.removeAttribute('src');v.load();$('now').textContent='القناة الحالية: '+c.name;const url=c.url;
-if(/\.m3u8($|\?)/i.test(url)){if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=url;v.play().catch(()=>{})}else if(window.Hls&&Hls.isSupported()){hls=new Hls({enableWorker:true});hls.loadSource(url);hls.attachMedia(v);hls.on(Hls.Events.MANIFEST_PARSED,()=>v.play().catch(()=>{}))}else{$('now').textContent+=' — المتصفح لا يدعم HLS.'}}
-else if(window.mpegts&&mpegts.isSupported()&&(/\.ts($|\?)/i.test(url)||/output=ts/i.test(url))){flv=mpegts.createPlayer({type:'mpegts',isLive:true,url});flv.attachMediaElement(v);flv.load();flv.play().catch(()=>{})}
-else{v.src=url;v.play().catch(()=>{$('now').textContent+=' — صيغة البث قد لا يدعمها المتصفح؛ جرّب VLC أو تطبيق IPTV.'})}}
+const $=id=>document.getElementById(id);let entries=[],hls=null,ts=null,active=null,playToken=0;
+const base=()=> $('host').value.trim().replace(/\/$/,'');
+function status(s){$('status').textContent=s}
+function playlistUrl(){return base()+'/get.php?username='+encodeURIComponent($('user').value.trim())+'&password='+encodeURIComponent($('pass').value)+'&type=m3u_plus&output=ts'}
+function parseM3U(text){const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/);const list=[];let meta='';for(const raw of lines){const line=raw.trim();if(!line)continue;if(line.startsWith('#EXTINF'))meta=line;else if(!line.startsWith('#')&&/^https?:\/\//i.test(line)){const name=(meta.match(/,(.*)$/)||[])[1]?.trim()||'قناة بدون اسم';const group=(meta.match(/group-title="([^"]*)"/i)||[])[1]||'غير مصنف';list.push({name,group,url:line});meta=''}}return list}
+function render(){const q=$('search').value.trim().toLowerCase(),g=$('group').value;const filtered=entries.filter(c=>(!g||c.group===g)&&(!q||c.name.toLowerCase().includes(q)));$('count').textContent='عرض '+filtered.length+' من '+entries.length+' قناة';$('channels').replaceChildren();const frag=document.createDocumentFragment();filtered.forEach(c=>{const b=document.createElement('button');b.className='channel'+(active===c?' active':'');const strong=document.createElement('strong');strong.textContent=c.name;const small=document.createElement('small');small.textContent=c.group;b.append(strong,small);b.onclick=()=>play(c);frag.append(b)});$('channels').append(frag)}
+async function connect(){const b=$('connect');if(!base()||!$('user').value.trim()||!$('pass').value){status('أدخل رابط Tuliprox وبيانات إخراج Tuliprox.');return}b.disabled=true;status('جارٍ الاتصال وجلب قائمة M3U مباشرة...');try{const response=await fetch(playlistUrl(),{method:'GET',cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status+' — تحقق من بيانات إخراج Tuliprox.');const text=await response.text();if(!text.trim().startsWith('#EXTM3U'))throw new Error('الاستجابة ليست قائمة M3U.');entries=parseM3U(text);if(!entries.length)throw new Error('القائمة وصلت لكن لم يتم العثور على روابط قنوات.');const groups=[...new Set(entries.map(c=>c.group))].sort((a,b)=>a.localeCompare(b));$('group').replaceChildren(new Option('كل التصنيفات',''),...groups.map(g=>new Option(g,g)));render();status('نجح الاتصال: تم جلب '+entries.length+' قناة و'+groups.length+' تصنيف مباشرة من Tuliprox.');}catch(e){status('تعذّر الجلب المباشر: '+e.message+'\nقد يمنع المتصفح طلب CORS بين النطاقين. يمكنك استخدام زر فتح رابط القائمة للتنزيل ثم إعادة الاختبار لاحقاً.');}finally{b.disabled=false}}
+function stopCurrent(){playToken++;try{if(hls){hls.destroy();hls=null}}catch{}try{if(ts){ts.pause();ts.unload();ts.detachMediaElement();ts.destroy();ts=null}}catch{}const v=$('video');try{v.pause()}catch{}v.removeAttribute('src');v.load();return playToken}
+async function play(c){const token=stopCurrent();active=c;render();const v=$('video');$('now').textContent='القناة: '+c.name+' — جارٍ تحديد الصيغة...';const url=c.url;
+const isHls=/\.m3u8(?:$|[?#])/i.test(url);const isTs=/\.ts(?:$|[?#])/i.test(url)||/output=ts/i.test(url)||/\.mp2t/i.test(url);
+try{
+ if(isHls){$('now').textContent='القناة: '+c.name+' — HLS';if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=url;await v.play()}else if(window.Hls&&Hls.isSupported()){hls=new Hls({enableWorker:true,lowLatencyMode:false});hls.loadSource(url);hls.attachMedia(v);hls.on(Hls.Events.MANIFEST_PARSED,()=>{if(token===playToken)v.play().catch(()=>{})});hls.on(Hls.Events.ERROR,(_,data)=>{if(data.fatal&&token===playToken)$('now').textContent='HLS error: '+data.type+' / '+data.details})}else throw new Error('المتصفح لا يدعم HLS')}
+ else if(isTs&&window.mpegts&&mpegts.isSupported()){$('now').textContent='القناة: '+c.name+' — MPEG-TS';ts=mpegts.createPlayer({type:'mpegts',isLive:true,url},{enableWorker:true,enableStashBuffer:true,stashInitialSize:128});ts.attachMediaElement(v);ts.on(mpegts.Events.ERROR,(type,detail,info)=>{if(token===playToken)$('now').textContent='MPEG-TS error: '+type+' / '+detail+' / '+(info?.msg||'')});ts.load();await ts.play()}
+ else{$('now').textContent='القناة: '+c.name+' — تشغيل المتصفح المباشر';v.src=url;await v.play()}
+}catch(e){if(token===playToken&&e?.name!=='AbortError'&&e?.name!=='NotAllowedError')$('now').textContent='تعذر بدء التشغيل: '+(e.message||e)}
+}
+$('connect').onclick=connect;$('download').onclick=()=>{if(!$('user').value.trim()||!$('pass').value){status('أدخل بيانات إخراج Tuliprox أولاً.');return}window.open(playlistUrl(),'_blank','noopener')};$('search').oninput=render;$('group').onchange=render;
+window.addEventListener('beforeunload',()=>{stopCurrent()});
 </script></body></html>
