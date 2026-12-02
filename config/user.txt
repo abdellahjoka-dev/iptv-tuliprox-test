@@ -1,1 +1,1 @@
-admin:$argon2id$v=19$m=65536,t=3,p=2$3CSDy1xAv8sOUNv6HrYD3w$NYgcpaZeSi2rQu1BAMx7hmE3o5PFA01uecGT4U9GLNI
+admin:$argon2id$v=19$m=19456,t=2,p=1$imVJbsT7VBdxKvvrOlNS4w$Y9UNl7fvUv5g6kwmXpWTXM2ZpN0csXM7j9rUyq66v4M
