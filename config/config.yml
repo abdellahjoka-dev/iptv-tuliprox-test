@@ -25,9 +25,11 @@ reverse_proxy:
       enabled: true
       size: 256
     hls_session_ttl_secs: 15
-    hls_wrap_media_playlist: true
   hls_cache:
     cache_path: /tmp/tuliprox/cache/hls
+    strip:
+      mode: segments
+      value: 0
     cache_duration: 180
     cache_bytes: 512MB
     cache_bytes_per_session: 128MB
@@ -35,5 +37,5 @@ reverse_proxy:
     max_concurrent_segment_fetches_per_session: 1
     max_concurrent_segment_fetches_global: 8
     origin_manifest_timeout_ms: 5000
-    origin_segment_timeout_ms: auto
+    origin_segment_timeout_ms: 10000
     session_idle_timeout: 180
