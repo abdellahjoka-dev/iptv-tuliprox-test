@@ -1,12 +1,8 @@
 inputs:
-  - type: xtream
+  - type: m3u
     name: my_provider
-    url: http://nomadiptv.online:25461
-    username: "${env:IPTV_USERNAME}"
-    password: "${env:IPTV_PASSWORD}"
-    options:
-      xtream_skip_vod: true
-      xtream_skip_series: true
+    url: "${env:TULIPROX_M3U_URL}"
+    cache_duration: 1h
 
 sources:
   - inputs:
