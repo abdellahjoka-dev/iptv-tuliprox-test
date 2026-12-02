@@ -25,4 +25,4 @@ sources:
         options:
           share_live_streams:
             mpeg_ts: true
-            hls: true
+            hls: false
