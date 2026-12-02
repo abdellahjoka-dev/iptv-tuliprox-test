@@ -13,7 +13,7 @@ sources:
       - my_provider
     targets:
       - name: clean_list
-        filter: 'Group ~ ".*"'
+        filter: 'NOT (Group ~ "(?i).*(adult|xxx|18\\+|porn).*")'
         output:
           - type: xtream
           - type: m3u
