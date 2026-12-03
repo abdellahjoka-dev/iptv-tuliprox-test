@@ -13,6 +13,7 @@ web_ui:
     enabled: true
     issuer: jokstream-tuliprox
     secret: "${env:TULIPROX_JWT_SECRET}"
+    userfile: user.txt
 
 reverse_proxy:
   rewrite_secret: "${env:TULIPROX_REWRITE_SECRET}"
