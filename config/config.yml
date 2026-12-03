@@ -28,4 +28,4 @@ reverse_proxy:
 log:
   sanitize_sensitive_info: true
   log_level: info
-  active_clients: true
+  log_active_user: true
