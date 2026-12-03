@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: jokstream-tuliprox-engine
+    runtime: docker
+    plan: 1c-2g
+    region: frankfurt
+    branch: jokstream-tuliprox-engine
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: commit
+    numInstances: 1
+    disk:
+      name: tuliprox-persistent-data
+      mountPath: /var/data
+      sizeGB: 20
+    envVars:
+      - key: TULIPROX_HOME
+        value: /var/data
+      - key: PORT
+        value: "8901"
+      - key: TZ
+        value: Europe/Madrid
