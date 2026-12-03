@@ -1,21 +1,19 @@
+# JOKSTREAM Tuliprox baseline — Tuliprox 3.3.x
+# Keep this service as the ONLY component that connects to the original provider.
 api:
   host: 0.0.0.0
   port: 8901
   web_root: ./web
 
 storage_dir: ./data
-update_on_boot: true
-disk_based_processing: true
-connect_timeout_secs: 60
+update_on_boot: false
 
 web_ui:
   enabled: true
-  user_ui_enabled: false
   auth:
     enabled: true
-    issuer: tuliprox
+    issuer: jokstream-tuliprox
     secret: "${env:TULIPROX_JWT_SECRET}"
-    token_ttl_mins: 1440
     userfile: user.txt
 
 reverse_proxy:
@@ -23,6 +21,11 @@ reverse_proxy:
   stream:
     retry: true
     buffer:
-      enabled: true
-      size: 256
+      enabled: false
     hls_session_ttl_secs: 15
+    catchup_session_ttl_secs: 45
+
+log:
+  sanitize_sensitive_info: true
+  log_level: info
+  active_clients: true
