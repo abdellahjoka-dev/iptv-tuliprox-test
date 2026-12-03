@@ -6,6 +6,7 @@ api:
 storage_dir: ./data
 update_on_boot: true
 disk_based_processing: true
+connect_timeout_secs: 60
 
 web_ui:
   enabled: true
