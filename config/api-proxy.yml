@@ -1,10 +1,11 @@
 # Stable downstream Xtream output for the Cloudflare Worker.
 server:
-  - name: render
+  - name: default
     protocol: https
     host: "${env:RENDER_EXTERNAL_HOSTNAME}"
     port: 443
     timezone: Europe/Madrid
+    message: JOKSTREAM Tuliprox API
 
 user:
   - target: jokstream_output
@@ -12,4 +13,4 @@ user:
       - username: "${env:JOKSTREAM_OUTPUT_USERNAME}"
         password: "${env:JOKSTREAM_OUTPUT_PASSWORD}"
         proxy: reverse
-        server: render
+        server: default
