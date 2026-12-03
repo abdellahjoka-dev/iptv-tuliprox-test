@@ -1,11 +1,11 @@
-# JOKSTREAM Tuliprox 3.3.216 baseline
+# JOKSTREAM Tuliprox runtime profile (ephemeral local working state)
 api:
   host: 0.0.0.0
-  port: "${env:PORT}"
+  port: ${env:PORT}
   web_root: /app/web
 
 storage_dir: ./data
-update_on_boot: false
+update_on_boot: true
 
 web_ui:
   enabled: true
@@ -13,7 +13,6 @@ web_ui:
     enabled: true
     issuer: jokstream-tuliprox
     secret: "${env:TULIPROX_JWT_SECRET}"
-    userfile: user.txt
 
 reverse_proxy:
   rewrite_secret: "${env:TULIPROX_REWRITE_SECRET}"
