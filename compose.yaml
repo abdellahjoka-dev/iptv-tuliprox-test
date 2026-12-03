@@ -7,6 +7,7 @@ services:
     init: true
     environment:
       TULIPROX_HOME: /var/data
+      PORT: "8901"
       TZ: Europe/Madrid
     volumes:
       - ./persistent:/var/data
