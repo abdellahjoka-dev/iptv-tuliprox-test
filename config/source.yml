@@ -1,6 +1,16 @@
-# Provider inputs are intentionally empty.
-# Add the original Xtream input through Tuliprox Web UI after the admin setup.
-# Do not put provider credentials in this repository.
-inputs: []
+# Credentials are injected at runtime from Render environment variables.
+# Original provider credentials are never committed to GitHub or sent to Cloudflare.
+inputs:
+  - type: xtream
+    name: original_provider
+    url: "${env:PROVIDER_URL}"
+    username: "${env:PROVIDER_USERNAME}"
+    password: "${env:PROVIDER_PASSWORD}"
 
-sources: []
+sources:
+  - inputs:
+      - original_provider
+    targets:
+      - name: jokstream_output
+        output:
+          - type: xtream
