@@ -1,15 +1,12 @@
 # JOKSTREAM Tuliprox Engine
 
-This branch is the isolated Tuliprox service package for JOKSTREAM.
+Isolated Tuliprox gateway package for JOKSTREAM.
 
-- Pinned Tuliprox image: `3.3.216`.
-- Persistent state: `/var/data`.
-- Original provider credentials are entered only in Tuliprox Web UI.
-- Cloudflare Worker will later consume only the stable Tuliprox Xtream output.
-- No production JOKSTREAM website or production Cloudflare Worker is changed.
+- Pinned image: `ghcr.io/euzu/tuliprox-alpine:3.3.216`.
+- Render target: Free plan, ephemeral runtime state, no persistent disk.
+- Runtime configuration is rebuilt from Git-tracked templates and Render environment variables.
+- Original provider credentials are consumed only by Tuliprox and never committed.
+- Cloudflare Worker is the site's only upstream; D1/KV/R2 hold the durable website catalogue and snapshots.
+- This package is not deployed or runtime-validated yet.
 
-Read [JOKSTREAM_SETUP.md](JOKSTREAM_SETUP.md) before deploying.
-
-## Important
-
-This branch is prepared for a persistent VPS/container host. It is not deployed or runtime-validated yet. Do not deploy it on ephemeral storage: Tuliprox configuration and its embedded catalogue database must survive restarts.
+Read [JOKSTREAM_SETUP.md](JOKSTREAM_SETUP.md) before applying the Render Blueprint.
