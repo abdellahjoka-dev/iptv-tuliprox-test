@@ -54,3 +54,11 @@ The `persistent/` directory is created at runtime and must be backed up. It is i
 ## Current limitations
 
 This branch is prepared but not yet deployed or runtime-validated. A persistent host and authenticated public hostname are still required. No provider credentials have been entered, and no production Cloudflare resources have been changed.
+
+## Render deployment status (2026-12-03)
+
+A separate Render Blueprint named `JOKSTREAM Tuliprox Engine` has been created for this branch. Its first planning attempt was blocked by Render with `need_payment_info`; the Blueprint currently has zero provisioned resources. No service URL or admin login exists yet.
+
+The proposed service is in Frankfurt with 1 CPU / 2 GB RAM and a 20 GB persistent disk mounted at `/var/data`. This is a paid configuration. Render requires a paid web service for persistent disks; without the disk, Tuliprox's imported catalogue and configuration would be lost on restarts.
+
+After the workspace billing method is added and the Blueprint sync is approved, verify the live deploy and the first-run Web UI setup wizard. Only then create/confirm the admin login, create the stable Xtream output user, and configure the isolated Cloudflare Worker with that output. Do not enter original provider credentials before these steps are complete.
