@@ -1,14 +1,15 @@
-# IPTV Provider Gateway
+# JOKSTREAM Tuliprox Engine
 
-Private Xtream provider control panel. Credentials are encrypted at rest using AES-256-GCM. Admin and encryption secrets are supplied only as Render environment variables.
+This branch is the isolated Tuliprox service package for JOKSTREAM.
 
-## Required environment
-- ADMIN_PASSWORD: at least 20 characters
-- CONFIG_ENCRYPTION_KEY: 64 hexadecimal characters
-- SESSION_SECRET: at least 32 characters
+- Pinned Tuliprox image: `3.3.216`.
+- Persistent state: `/var/data`.
+- Original provider credentials are entered only in Tuliprox Web UI.
+- Cloudflare Worker will later consume only the stable Tuliprox Xtream output.
+- No production JOKSTREAM website or production Cloudflare Worker is changed.
 
-## Run
-Node.js 20+, npm install, npm start. Health check: /healthz.
+Read [JOKSTREAM_SETUP.md](JOKSTREAM_SETUP.md) before deploying.
 
-## Storage warning
-Encrypted provider config defaults to /var/data/provider.enc. Attach a persistent disk mounted at /var/data before relying on saved credentials. Render Free has no persistent disk; the free deployment is a temporary functional test only and credentials can be lost when the instance is replaced or redeployed.
+## Important
+
+This branch is prepared for a persistent VPS/container host. It is not deployed or runtime-validated yet. Do not deploy it on ephemeral storage: Tuliprox configuration and its embedded catalogue database must survive restarts.
