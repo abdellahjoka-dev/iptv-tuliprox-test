@@ -1,22 +1,18 @@
 services:
   - type: web
-    name: iptv-tuliprox-test-84lb
-    runtime: docker
-    dockerfilePath: ./Dockerfile
-    region: frankfurt
+    name: iptv-provider-gateway
+    runtime: node
     plan: free
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
     envVars:
-      - key: PORT
-        value: "8901"
-      - key: TZ
-        value: Europe/Madrid
-      - key: TULIPROX_JWT_SECRET
-        generateValue: true
-      - key: OUTPUT_USERNAME
-        generateValue: true
-      - key: OUTPUT_PASSWORD
-        generateValue: true
-      - key: IPTV_USERNAME
+      - key: NODE_VERSION
+        value: 20.19.0
+      - key: ADMIN_PASSWORD
         sync: false
-      - key: IPTV_PASSWORD
+      - key: CONFIG_ENCRYPTION_KEY
+        sync: false
+      - key: SESSION_SECRET
         sync: false
