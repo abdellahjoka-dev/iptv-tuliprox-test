@@ -1,23 +1,6 @@
-inputs:
-  - type: xtream
-    name: my_provider
-    url: http://nomadiptv.online:25461
-    username: "${env:IPTV_USERNAME}"
-    password: "${env:IPTV_PASSWORD}"
-    headers:
-      Host: "nomadiptv.online"
-    options:
-      xtream_skip_vod: true
-      xtream_skip_series: true
+# Provider inputs are intentionally empty.
+# Add the original Xtream input through Tuliprox Web UI after the admin setup.
+# Do not put provider credentials in this repository.
+inputs: []
 
-sources:
-  - inputs:
-      - my_provider
-    targets:
-      - name: clean_list
-        filter: 'Group ~ ".*"'
-        output:
-          - type: xtream
-          - type: m3u
-        options:
-          share_live_streams: true
+sources: []
