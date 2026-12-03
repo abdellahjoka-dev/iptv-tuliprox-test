@@ -1,7 +1,7 @@
 # JOKSTREAM Tuliprox 3.3.216 baseline
 api:
   host: 0.0.0.0
-  port: 8901
+  port: "${env:PORT}"
   web_root: /app/web
 
 storage_dir: ./data
@@ -9,7 +9,6 @@ update_on_boot: false
 
 web_ui:
   enabled: true
-  user_ui_enabled: false
   auth:
     enabled: true
     issuer: jokstream-tuliprox
