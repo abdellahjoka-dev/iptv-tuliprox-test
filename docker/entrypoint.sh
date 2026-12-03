@@ -9,7 +9,7 @@ mkdir -p "$CONFIG_DIR" "$HOME_DIR/data" "$HOME_DIR/cache" "$HOME_DIR/backup"
 
 # Render Free has ephemeral storage. Recreate runtime config from the versioned,
 # credential-free templates on each fresh instance. Secrets are injected by env.
-for file in config.yml source.yml api-proxy.yml; do
+for file in config.yml source.yml api-proxy.yml user.txt; do
   cp "/opt/jokstream-config/$file" "$CONFIG_DIR/$file"
 done
 
