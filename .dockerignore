@@ -1,0 +1,4 @@
+persistent
+.env
+.git
+*.log
