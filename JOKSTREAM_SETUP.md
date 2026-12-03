@@ -2,63 +2,71 @@
 
 This branch is an isolated deployment package. It does not change JOKSTREAM production or Cloudflare production Workers.
 
-## What this service does
+## Responsibility boundary
 
 - Tuliprox is the only service that connects to the original Xtream provider.
-- The public JOKSTREAM site must never receive the original provider URL, username, or password.
-- Cloudflare's JOKSTREAM Engine will later connect only to this Tuliprox instance.
-- Tuliprox's configuration, database, cache, and backups live under the persistent `/var/data` volume.
-- The original provider input is intentionally blank. Add it through Tuliprox's Web UI after the admin setup.
+- The public JOKSTREAM site never receives original provider credentials or direct provider URLs.
+- The isolated Cloudflare Engine consumes only the stable Tuliprox Xtream output.
+- Cloudflare D1/KV/R2 own durable website catalogue data, cache entries, and verified backups.
+- Tuliprox uses a local embedded working database while running. On Render Free this is ephemeral working state, not the durable catalogue source of truth.
 
-## Version and configuration
+## Runtime model
 
-- Pinned image: `ghcr.io/euzu/tuliprox-alpine:3.3.216`.
-- Config follows the Tuliprox 3.3 configuration layout (`storage_dir`, global `inputs`, and mandatory `reverse_proxy.rewrite_secret`).
-- On first boot, the entrypoint seeds defaults only when the persistent config files do not exist.
-- JWT and rewrite secrets are generated once and stored with mode 0600 in the persistent home directory. They are never printed to logs or committed.
-- `update_on_boot` is disabled to avoid a large uncontrolled import before the provider input and target are reviewed.
+The Render deployment is configured for the Free plan with no persistent disk. Its runtime home is `/tmp/tuliprox`. This is intentional and keeps the Render service within the free tier, but a restart or redeploy can erase Tuliprox's embedded B+Tree working database.
 
-## Persistent deployment
+The container reconstructs its credential-free configuration from Git-tracked templates at every start. Provider and output credentials are injected as Render environment variables and expanded by Tuliprox at runtime. No provider credentials are committed to GitHub.
 
-Use a host with persistent storage. Do not use Render Free ephemeral storage for the Tuliprox data directory.
+Required Render environment variables:
+- `PROVIDER_URL`
+- `PROVIDER_USERNAME`
+- `PROVIDER_PASSWORD`
+- `JOKSTREAM_OUTPUT_USERNAME` (Blueprint-generated)
+- `JOKSTREAM_OUTPUT_PASSWORD` (Blueprint-generated)
+- `TULIPROX_JWT_SECRET` (Blueprint-generated)
+- `TULIPROX_REWRITE_SECRET` (Blueprint-generated)
 
-For a VPS with Docker Compose:
+The generated output credentials are copied as Cloudflare Worker secrets only after the Tuliprox output is verified. The original provider credentials remain in Render's environment and are consumed only by Tuliprox.
 
-1. Install Docker Engine and the Compose plugin.
-2. Clone this branch.
-3. Run `docker compose up -d --build`.
-4. Check `docker compose ps` and `docker compose logs --tail=100 tuliprox`.
-5. The service listens on the host loopback only (`127.0.0.1:8901`). Do not expose port 8901 directly to the public internet.
-6. Publish the Web UI and API through an authenticated Cloudflare Tunnel. Use Cloudflare Access for the human Web UI and a separate service token for Worker-to-Tuliprox requests.
+## Port and health
 
-The `persistent/` directory is created at runtime and must be backed up. It is intentionally excluded from Git.
+- Render provides `PORT=10000`; Tuliprox binds to `0.0.0.0:${env:PORT}`.
+- Render health check: `/healthcheck`.
+- Docker image pinned to Tuliprox `3.3.216`.
+- `update_on_boot: true` rebuilds the working catalogue after a fresh runtime start.
 
-## First-run checklist
+## First-run and operation
 
-1. Open the protected Tuliprox Web UI and complete its first-run admin setup.
-2. Add one Xtream input in the Tuliprox Source Editor. Enter the rotating provider URL, username, and password there only.
-3. Create one stable source and target named `jokstream_output`; enable Xtream output.
-4. Configure the output user with reverse-proxy mode. Keep the target name stable when provider credentials rotate.
-5. Save, trigger a controlled update, and wait for categories and item counts.
-6. Test one live channel, one movie, and one series episode where available.
-7. Only after these tests, configure the Cloudflare Worker with the Tuliprox output URL and a dedicated output account/service token.
+1. Apply the Render Blueprint only after reviewing its Free plan and environment variables.
+2. Enter the original provider URL, username, and password in Render Environment (never in chat or GitHub).
+3. Wait for Tuliprox health to return healthy and for its initial source update to complete.
+4. Verify the Xtream output API and test one live channel, one movie, and one series episode where available.
+5. Copy the generated output username/password into the isolated Cloudflare Worker secrets.
+6. Only then enable the Cloudflare Worker keep-alive target and public catalog integration.
 
-## Data handling rules
+The Tuliprox Web UI may be used for diagnostics, but because Render Free has ephemeral storage, changes made only in the UI are not the source of truth and can be lost on restart. Runtime provider configuration is restored from Render environment variables and versioned templates.
 
-- Never commit provider credentials, output passwords, Cloudflare tokens, or generated secrets.
-- Do not upload the original M3U to GitHub or Cloudflare.
-- Do not mirror the entire VOD library to R2. Store catalog metadata and permitted artwork only.
-- Live TS/HLS bodies are streamed through; do not cache live segments in R2.
-- Preserve the active catalogue if a refresh fails. Start with one controlled import before enabling the 24-hour schedule.
+## Cloudflare responsibilities
 
-## Current limitations
+- D1: normalized catalogue records and sync history.
+- KV: short-lived catalogue/page cache and health cache.
+- R2: versioned compressed catalogue snapshots and permitted artwork/backups.
+- Worker: public API, catalogue cache, and stream proxy to Tuliprox.
+- Cron: lightweight health request every ten minutes; daily catalogue refresh is separate.
 
-This branch is prepared but not yet deployed or runtime-validated. A persistent host and authenticated public hostname are still required. No provider credentials have been entered, and no production Cloudflare resources have been changed.
+The current Worker source is a compatibility proxy baseline. It does not yet claim durable D1 catalogue import or R2 snapshot restore. Those remain gated on verification of the actual Tuliprox output, pagination behavior, and representative payload sizes.
 
-## Render deployment status (2026-12-03)
+## Important limits
 
-A separate Render Blueprint named `JOKSTREAM Tuliprox Engine` has been created for this branch. Its first planning attempt was blocked by Render with `need_payment_info`; the Blueprint currently has zero provisioned resources. No service URL or admin login exists yet.
+- Render Free can sleep after inactivity; the ten-minute Cloudflare ping is best-effort and can reduce sleep, not guarantee uptime.
+- Render Free has ephemeral storage and limited memory/CPU. A large import may exceed its memory or startup budget. Measure with the real provider before relying on it for public traffic.
+- The Free service allocation is shared across services in the Render workspace. A ten-minute ping uses nearly the full monthly 750-hour allowance in a 31-day month; other free services can consume the remaining hours.
+- Cloudflare Free has product-specific limits. D1/KV/R2 are not unlimited storage.
+- Do not copy full movie/episode video files into R2 unless the user has rights and provider terms allow durable copies. Stream live media through; do not cache live segments in R2.
 
-The proposed service is in Frankfurt with 1 CPU / 2 GB RAM and a 20 GB persistent disk mounted at `/var/data`. This is a paid configuration. Render requires a paid web service for persistent disks; without the disk, Tuliprox's imported catalogue and configuration would be lost on restarts.
+## Current status (2026-12-03)
 
-After the workspace billing method is added and the Blueprint sync is approved, verify the live deploy and the first-run Web UI setup wizard. Only then create/confirm the admin login, create the stable Xtream output user, and configure the isolated Cloudflare Worker with that output. Do not enter original provider credentials before these steps are complete.
+- Tuliprox branch configuration has been changed to a reconstructible Free/ephemeral deployment.
+- No Render service has been provisioned yet. The earlier paid Blueprint plan failed before creating resources; it must be replanned against this revised `render.yaml`.
+- No original provider credentials have been entered.
+- No production Cloudflare Worker or public website has been changed.
+- The isolated Cloudflare test D1 schema has been applied; the D1 database is still empty of catalogue records.
