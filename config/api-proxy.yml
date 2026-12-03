@@ -14,3 +14,7 @@ user:
         password: "${env:JOKSTREAM_OUTPUT_PASSWORD}"
         proxy: reverse
         server: default
+      - username: "${env:JOKSTREAM_LAB_USERNAME}"
+        password: "${env:JOKSTREAM_LAB_PASSWORD}"
+        proxy: reverse
+        server: default
