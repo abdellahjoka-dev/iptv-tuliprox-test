@@ -1,5 +1,11 @@
 # Credentials are injected at runtime from Render environment variables.
 # Original provider credentials are never committed to GitHub or sent to Cloudflare.
+#
+# Remove adult channels at the Tuliprox processing layer so they never enter
+# the published jokstream_output Xtream catalogue.
+templates:
+  - name: JOKSTREAM_ADULT_CONTENT
+    value: '(Group ~ "(?i).*(adult|xxx|porn|porno|erotic|erotica|18[ +_-]?\+?|hustler|playboy|brazzers|dorcel|penthouse|vivid|private|red[ -]?light).*" OR Name ~ "(?i).*(adult|xxx|porn|porno|erotic|erotica|18[ +_-]?\+?|hustler|playboy|brazzers|dorcel|penthouse|vivid|private|red[ -]?light).*" OR Title ~ "(?i).*(adult|xxx|porn|porno|erotic|erotica|18[ +_-]?\+?|hustler|playboy|brazzers|dorcel|penthouse|vivid|private|red[ -]?light).*" OR Caption ~ "(?i).*(adult|xxx|porn|porno|erotic|erotica|18[ +_-]?\+?|hustler|playboy|brazzers|dorcel|penthouse|vivid|private|red[ -]?light).*" OR Genre ~ "(?i).*(adult|xxx|porn|porno|erotic|erotica|18[ +_-]?\+?|hustler|playboy|brazzers|dorcel|penthouse|vivid|private|red[ -]?light).*")'
 inputs:
   - type: xtream
     name: original_provider
@@ -15,5 +21,6 @@ sources:
       - original_provider
     targets:
       - name: jokstream_output
+        filter: 'NOT !JOKSTREAM_ADULT_CONTENT!'
         output:
           - type: xtream
