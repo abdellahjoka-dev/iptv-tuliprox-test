@@ -6,6 +6,9 @@ inputs:
     url: "${env:PROVIDER_URL}"
     username: "${env:PROVIDER_USERNAME}"
     password: "${env:PROVIDER_PASSWORD}"
+    options:
+      xtream_skip_vod: true
+      xtream_skip_series: true
 
 sources:
   - inputs:
